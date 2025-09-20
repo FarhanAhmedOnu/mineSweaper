@@ -1,0 +1,140 @@
+:root {
+    --cell-size: 2.5rem;
+    --border-color: #7b7b7b;
+    --bg-color: #c0c0c0;
+    --cell-hidden-bg: #bdbdbd;
+    --cell-revealed-bg: #e0e0e0;
+    --mine-color: #ff0000;
+    --shadow-light: #ffffff;
+    --shadow-dark: #808080;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+    user-select: none; /* Prevents text selection on long-press */
+}
+
+.game-container {
+    background-color: var(--bg-color);
+    padding: 1.5rem;
+    border: 3px solid;
+    border-color: var(--shadow-light) var(--shadow-dark) var(--shadow-dark) var(--shadow-light);
+    box-shadow: 5px 5px 10px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.controls {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+#new-game-btn, select {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: 2px solid;
+    border-color: var(--shadow-dark) var(--shadow-light) var(--shadow-light) var(--shadow-dark);
+    background-color: var(--bg-color);
+}
+
+#new-game-btn:active {
+    border-color: var(--shadow-light) var(--shadow-dark) var(--shadow-dark) var(--shadow-light);
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem;
+    background-color: #333;
+    color: white;
+    margin-bottom: 1rem;
+    border: 2px inset var(--border-color);
+}
+
+.status-item {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.board {
+    display: grid;
+    border: 3px solid;
+    border-color: var(--shadow-dark) var(--shadow-light) var(--shadow-light) var(--shadow-dark);
+    touch-action: manipulation; /* Improves touch responsiveness */
+}
+
+.cell {
+    width: var(--cell-size);
+    height: var(--cell-size);
+    background-color: var(--cell-hidden-bg);
+    border: 2px solid;
+    border-color: var(--shadow-light) var(--shadow-dark) var(--shadow-dark) var(--shadow-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.cell.revealed {
+    background-color: var(--cell-revealed-bg);
+    border: 1px solid var(--border-color);
+}
+
+.cell.mine {
+    background-color: var(--mine-color);
+}
+
+/* Text colors for adjacent mine counts */
+.cell[data-count="1"] { color: #0000ff; }
+.cell[data-count="2"] { color: #008200; }
+.cell[data-count="3"] { color: #ff0000; }
+.cell[data-count="4"] { color: #000084; }
+.cell[data-count="5"] { color: #840000; }
+.cell[data-count="6"] { color: #008284; }
+.cell[data-count="7"] { color: #840084; }
+.cell[data-count="8"] { color: #757575; }
+
+#game-over-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+    padding: 2rem;
+    border-radius: 10px;
+    font-size: 2rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    :root { --cell-size: 2rem; }
+    .game-container { padding: 1rem; }
+    .status-item, #new-game-btn, select { font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    :root { --cell-size: 1.8rem; }
+    .game-container { padding: 0.5rem; }
+    .controls { flex-direction: column; }
+}
